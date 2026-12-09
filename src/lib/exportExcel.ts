@@ -71,7 +71,9 @@ function obtenerFamilia(origen: string, marca?: string | null): string {
 }
 
 function formatearFecha(fechaStr?: string): string {
-  const d = fechaStr ? new Date(fechaStr) : new Date();
+  // "2026-12-09" con new Date() es medianoche UTC = día 8 a las 21 h en Argentina: se arma en hora local.
+  const ymd = fechaStr?.match(/^(\d{4})-(\d{2})-(\d{2})$/);
+  const d = ymd ? new Date(+ymd[1], +ymd[2] - 1, +ymd[3]) : fechaStr ? new Date(fechaStr) : new Date();
   const dia = isNaN(d.getDate()) ? new Date().getDate() : d.getDate();
   const mes = isNaN(d.getMonth()) ? MESES[new Date().getMonth()] : MESES[d.getMonth()];
   const anio = isNaN(d.getFullYear()) ? new Date().getFullYear() : d.getFullYear();
