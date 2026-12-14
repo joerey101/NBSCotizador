@@ -2,9 +2,9 @@
 //   sin Supabase configurado → la app como siempre (sin login)
 //   sin sesión               → Login
 //   link de recuperación     → NuevaClave
-//   admin / vendedor         → menú lateral (Cotizador, Presupuestos, Oportunidades, Clientes)
-//   deposito                 → Pedidos, Stock y Escanear (sin cotizador ni precios)
-//   sin rol                  → aviso, sin datos
+//   admin / vendedor: Cotizador, Presupuestos y Clientes (Oportunidades, Equipo, Comisiones,
+//   Dashboard, Pedidos, Stock y Escanear salieron del sistema el 2026-12-14)
+//   deposito / sin rol       → aviso, sin datos
 import App from "./App";
 import { CLIENTE_VACIO } from "./lib/clientes";
 import { ir, useRuta, type Ruta } from "./lib/ruta";
@@ -13,16 +13,8 @@ import { recargarApp, supabase } from "./lib/supabase";
 import { ClienteFicha } from "./ui/crm/ClienteFicha";
 import { ClienteForm } from "./ui/crm/ClienteForm";
 import { ClientesLista } from "./ui/crm/ClientesLista";
-import { Comisiones } from "./ui/crm/Comisiones";
-import { Dashboard } from "./ui/crm/Dashboard";
-import { Equipo } from "./ui/crm/Equipo";
-import { OportunidadFicha } from "./ui/crm/OportunidadFicha";
-import { Oportunidades } from "./ui/crm/Oportunidades";
 import { PresupuestosLista } from "./ui/crm/PresupuestosLista";
 import { Layout, puedeVer, seccionDe } from "./ui/Layout";
-import { Movimientos } from "./ui/stock/Movimientos";
-import { PedidoFicha, PedidosLista } from "./ui/stock/Pedidos";
-import { Stock } from "./ui/stock/Stock";
 import { Login } from "./ui/Login";
 import { NuevaClave } from "./ui/NuevaClave";
 
@@ -39,24 +31,6 @@ function PantallaCrm({ ruta }: { ruta: Ruta }) {
   switch (ruta.pantalla) {
     case "presupuestos":
       return <PresupuestosLista />;
-    case "oportunidades":
-      return <Oportunidades />;
-    case "oportunidad":
-      return <OportunidadFicha id={ruta.id} />;
-    case "equipo":
-      return <Equipo />;
-    case "comisiones":
-      return <Comisiones />;
-    case "dashboard":
-      return <Dashboard />;
-    case "pedidos":
-      return <PedidosLista />;
-    case "pedido":
-      return <PedidoFicha id={ruta.id} />;
-    case "stock":
-      return <Stock />;
-    case "movimientos":
-      return <Movimientos />;
     case "clientes":
       return <ClientesLista />;
     case "cliente":
@@ -127,27 +101,11 @@ export function Raiz() {
               <App />
             </div>
             {!enCotizador && (
-              <div className={ruta.pantalla === "oportunidades" || ruta.pantalla === "dashboard" ? "app app-ancho" : "app"}>
+              <div className="app">
                 <PantallaCrm ruta={ruta} />
               </div>
             )}
           </Layout>
-          </RolContext.Provider>
-        );
-      }
-      if (rol === "deposito") {
-        // el depósito nunca monta el cotizador (precios): arranca en su Dashboard
-        if (!puedeVer(rol, seccionDe(ruta))) {
-          ir("/dashboard");
-          return null;
-        }
-        return (
-          <RolContext.Provider value={rol}>
-            <Layout ruta={ruta} email={email} rol={rol} onSalir={salir}>
-              <div className="app">
-                <PantallaCrm ruta={ruta} />
-              </div>
-            </Layout>
           </RolContext.Provider>
         );
       }

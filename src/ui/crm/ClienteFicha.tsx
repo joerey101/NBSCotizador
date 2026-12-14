@@ -1,5 +1,5 @@
 // Ficha del cliente: datos, edición, contactos (uno principal) y activar/desactivar.
-// Presupuestos y oportunidades se suman en las etapas 3 y 4.
+// Con sus presupuestos y su línea de tiempo.
 import { useCallback, useEffect, useState, type FormEvent } from "react";
 import {
   actualizarCliente,
@@ -20,7 +20,6 @@ import { useVendedores } from "./VendedorSelect";
 import { nombreVendedor } from "../../lib/equipo";
 import { FilaPresupuesto } from "./PresupuestosLista";
 import { LineaDeTiempo } from "./LineaDeTiempo";
-import { formatoPesos, listarOportunidades, NOMBRE_ETAPA, type Oportunidad } from "../../lib/oportunidades";
 
 function ContactoForm({
   inicial,
@@ -100,7 +99,6 @@ export function ClienteFicha({ id }: { id: string }) {
   const [cliente, setCliente] = useState<Cliente | null>(null);
   const [contactos, setContactos] = useState<Contacto[]>([]);
   const [presupuestos, setPresupuestos] = useState<PresupuestoFila[] | null>(null);
-  const [oportunidades, setOportunidades] = useState<Oportunidad[] | null>(null);
   const vendedores = useVendedores();
   const [editando, setEditando] = useState(false);
   const [contactoEnEdicion, setContactoEnEdicion] = useState<Contacto | "nuevo" | null>(null);
@@ -108,16 +106,14 @@ export function ClienteFicha({ id }: { id: string }) {
 
   const cargar = useCallback(async () => {
     try {
-      const [c, cs, ps, os] = await Promise.all([
+      const [c, cs, ps] = await Promise.all([
         obtenerCliente(id),
         listarContactos(id),
         listarPresupuestos({ clienteId: id, limite: 50 }),
-        listarOportunidades({ clienteId: id }),
       ]);
       setCliente(c);
       setContactos(cs);
       setPresupuestos(ps);
-      setOportunidades(os);
       setError(null);
     } catch (e) {
       setError((e as Error).message);
@@ -297,29 +293,6 @@ export function ClienteFicha({ id }: { id: string }) {
           <div className="crm-tabla">
             {presupuestos.map((p) => (
               <FilaPresupuesto key={p.id} p={p} mostrarCliente={false} />
-            ))}
-          </div>
-        )}
-      </div>
-
-      <div className="crm-seccion">
-        <h3>Oportunidades</h3>
-        {oportunidades === null && <p className="crm-vacio">Cargando…</p>}
-        {oportunidades?.length === 0 && <p className="crm-vacio">Sin oportunidades.</p>}
-        {oportunidades && oportunidades.length > 0 && (
-          <div className="crm-tabla">
-            {oportunidades.map((o) => (
-              <button key={o.id} type="button" className="crm-fila" onClick={() => ir(`/oportunidades/${o.id}`)}>
-                <div className="crm-fila-principal">
-                  <span className={`chip-etapa etapa-${o.etapa}`}>{NOMBRE_ETAPA[o.etapa]}</span>
-                  <strong>{o.nombre}</strong>
-                </div>
-                <div className="crm-fila-datos">
-                  <strong>{formatoPesos(o.monto_estimado)}</strong>
-                  <span>{o.probabilidad ?? 0}%</span>
-                  {o.proxima_accion && <span>→ {o.proxima_accion}</span>}
-                </div>
-              </button>
             ))}
           </div>
         )}

@@ -227,11 +227,6 @@ export function CotizacionPanel(props: Props) {
               + Nuevo
             </button>
           )}
-          {crm.abierto?.estado === "aprobada" && (
-            <button type="button" className="btn-sec" onClick={crm.onCrearPedido} title="Crear el pedido para preparar en el depósito">
-              📦 Crear pedido
-            </button>
-          )}
         </div>
       )}
       {crm?.sinGuardar && crm.abierto && !crm.aviso && <div className="cot-aviso-crm">Hay cambios sin guardar.</div>}

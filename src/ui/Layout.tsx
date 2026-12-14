@@ -1,6 +1,8 @@
 // Marco de la app con sesión (misma estética que Chef Works): menú lateral azul marino,
 // barra superior con el título y, en el celular, menú desplegable + barra inferior de accesos.
-// Cada rol ve solo sus pantallas; el depósito no tiene cotizador ni nada con precios.
+// Cada rol ve solo sus pantallas. Desde 2026-12-14 el sistema es Cotizador, Presupuestos y Clientes:
+// Oportunidades, Equipo, Comisiones, Dashboard, Pedidos, Stock y Escanear salieron del menú
+// (el código y las tablas quedan, sin acceso desde la app).
 import { useState, type ReactNode } from "react";
 import logoNbs from "../assets/logo_nbs.png";
 import { ir, type Ruta } from "../lib/ruta";
@@ -8,17 +10,10 @@ import { ROL_LABELS, type Rol } from "../lib/sesion";
 import {
   IconoCerrar,
   IconoClientes,
-  IconoComisiones,
   IconoCotizador,
-  IconoDashboard,
-  IconoEquipo,
-  IconoEscaner,
   IconoMenu,
-  IconoOportunidades,
-  IconoPedidos,
   IconoPresupuestos,
   IconoSalir,
-  IconoStock,
 } from "./Iconos";
 
 export type Seccion =
@@ -46,16 +41,9 @@ interface Item {
 
 const COM: Rol[] = ["admin", "vendedor"];
 const ITEMS: Item[] = [
-  { id: "dashboard", nombre: "Dashboard", hash: "/dashboard", grupo: "General", roles: ["admin", "vendedor", "deposito"], tab: ["deposito"], Icono: IconoDashboard },
   { id: "cotizador", nombre: "Cotizador", hash: "/", grupo: "Comercial", roles: COM, tab: COM, Icono: IconoCotizador },
   { id: "presupuestos", nombre: "Presupuestos", hash: "/presupuestos", grupo: "Comercial", roles: COM, tab: COM, Icono: IconoPresupuestos },
-  { id: "oportunidades", nombre: "Oportunidades", hash: "/oportunidades", grupo: "Comercial", roles: COM, tab: COM, Icono: IconoOportunidades },
   { id: "clientes", nombre: "Clientes", hash: "/clientes", grupo: "Comercial", roles: COM, tab: COM, Icono: IconoClientes },
-  { id: "equipo", nombre: "Equipo", hash: "/equipo", grupo: "Comercial", roles: COM, tab: [], Icono: IconoEquipo },
-  { id: "comisiones", nombre: "Comisiones", hash: "/comisiones", grupo: "Comercial", roles: COM, tab: [], Icono: IconoComisiones },
-  { id: "pedidos", nombre: "Pedidos", hash: "/pedidos", grupo: "Inventario", roles: ["admin", "vendedor", "deposito"], tab: ["deposito"], Icono: IconoPedidos },
-  { id: "stock", nombre: "Stock", hash: "/stock", grupo: "Inventario", roles: ["admin", "vendedor", "deposito"], tab: ["deposito"], Icono: IconoStock },
-  { id: "movimientos", nombre: "Escanear", hash: "/movimientos", grupo: "Inventario", roles: ["admin", "deposito"], tab: ["deposito"], Icono: IconoEscaner },
 ];
 
 export function seccionDe(ruta: Ruta): Seccion {
