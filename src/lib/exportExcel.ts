@@ -27,7 +27,7 @@ const MESES = [
 
 // Glosario genérico por familia/origen
 export const MAPEO_FAMILIAS: Record<string, string> = {
-  "Acermel": "Acero Inox.",
+  "Utensilios Nacionales": "Acero Inox.",
   "Arthur Krupp": "Arthur Krupp",
   "Rational": "Rational",
   "CAMBRO": "Cambro",
